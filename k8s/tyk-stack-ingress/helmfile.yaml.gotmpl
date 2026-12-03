@@ -199,7 +199,7 @@ releases:
               --from-literal=orgId="$ORG_ID" \
               --from-literal=userApiKey="$USER_API_KEY" \
               --from-literal=groupID="data-plane-{{ $dpN }}" \
-              --from-literal=APISecret="352d20ee67be67f6340b4c0605b044b7" \
+              --from-literal=APISecret="8aaa76239e666b403a3a410a89a7eeb4" \
               --dry-run=client -o yaml | kubectl apply -f -
             echo "Created tyk-data-plane-secret in {{ $dpNs }}"
             {{- end }}
