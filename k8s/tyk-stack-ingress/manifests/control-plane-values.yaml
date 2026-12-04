@@ -73,7 +73,7 @@ global:
     # APISecret sets node_secret and secret in tyk.conf
     # tyk_analytics.conf tyk_api_config.secret
     # tyk_analytics.conf shared_node_secret
-    APISecret: "352d20ee67be67f6340b4c0605b044b7"
+    APISecret: "8aaa76239e666b403a3a410a89a7eeb4"
     # tyk_analytics.conf admin_secret
     # tib.conf TykAPISettings.GatewayConfig.AdminSecret
     # tib.conf TykAPISettings.DashboardConfig.AdminSecret

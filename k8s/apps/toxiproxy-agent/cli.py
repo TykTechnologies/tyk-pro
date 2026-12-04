@@ -199,7 +199,7 @@ def generate_env_vars(
         "TOXIPROXY_URL": toxiproxy_url,
         "TYK_TEST_BASE_URL": "http://chart-dash.test/",
         "TYK_TEST_GW_URL": "http://chart-gw.test/",
-        "TYK_TEST_GW_SECRET": "352d20ee67be67f6340b4c0605b044b7",
+        "TYK_TEST_GW_SECRET": "8aaa76239e666b403a3a410a89a7eeb4",
     }
     for dp in data_planes:
         env_vars[f"TYK_TEST_GW_{dp.index}_ALFA_URL"] = (

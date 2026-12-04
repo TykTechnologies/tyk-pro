@@ -84,11 +84,12 @@ IDP_SERVER_IMAGE="${IDP_SERVER_IMAGE:-tykio/idp-server}"
 
 # Credentials for the tyk-stack secret the chart creates in IDP_NAMESPACE. The
 # controller replicates that secret into every tenant namespace, so the Tyk
-# charts a tenant deploys read these values. The literal matches the APISecret
-# run-tyk-cp-dp.sh hands its data planes, so a test can assume one value across
-# both environments.
+# charts a tenant deploys read these values. IDP_API_SECRET becomes the tenant
+# Gateways' secret and matches the APISecret the CP/DP values hand their data
+# planes, so a test can assume one value across both environments. It must not
+# be the published default, which the Gateway refuses at startup.
 IDP_ADMIN_SECRET="${IDP_ADMIN_SECRET:-352d20ee67be67f6340b4c0605b044b7}"
-IDP_API_SECRET="${IDP_API_SECRET:-352d20ee67be67f6340b4c0605b044b7}"
+IDP_API_SECRET="${IDP_API_SECRET:-8aaa76239e666b403a3a410a89a7eeb4}"
 IDP_SECURITY_SECRET="${IDP_SECURITY_SECRET:-352d20ee67be67f6340b4c0605b044b7}"
 
 ######################################

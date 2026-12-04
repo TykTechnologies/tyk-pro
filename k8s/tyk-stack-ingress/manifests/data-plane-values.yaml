@@ -59,7 +59,7 @@ global:
 
   secrets:
     # APISecret sets node_secret and secret in tyk.conf
-    APISecret: "352d20ee67be67f6340b4c0605b044b7"
+    APISecret: "8aaa76239e666b403a3a410a89a7eeb4"
     # useSecretName can be used if you don't want to store plaintext secrets in the Helm value file and would
     # rather provide the k8s Secret externally.
     # You can set following fields in the secret
