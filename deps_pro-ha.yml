@@ -27,12 +27,13 @@ services:
     restart: on-failure
     # A restart keeps the half-initialised /var/lib/ldap and /etc/ldap/slapd.d,
     # so the image skips its bootstrap and read-only-admin is never created
-    # (every TIB bind fails with err=49). Clear them, and slapd's first-start
-    # marker, so each start bootstraps from scratch.
+    # (every TIB bind fails with err=49). Until a first start has completed,
+    # clear them and /container/run, and run from a fresh copy of the service
+    # files (--copy-service), because the bootstrap deletes some of its own.
     entrypoint:
       - /bin/sh
       - -c
-      - rm -rf /var/lib/ldap/* /etc/ldap/slapd.d/* /container/run/state/slapd-first-start-done && exec /container/tool/run
+      - '[ -e /container/run/state/slapd-first-start-done ] || rm -rf /var/lib/ldap/* /etc/ldap/slapd.d/* /container/run; exec /container/tool/run --copy-service'
     ports:
       - "389:389"
       - "636:636"
