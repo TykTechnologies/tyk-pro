@@ -30,10 +30,13 @@ services:
     # (every TIB bind fails with err=49). Until a first start has completed,
     # clear them and /container/run, and run from a fresh copy of the service
     # files (--copy-service), because the bootstrap deletes some of its own.
-    entrypoint:
-      - /bin/sh
-      - -c
-      - '[ -e /container/run/state/slapd-first-start-done ] || rm -rf /var/lib/ldap/* /etc/ldap/slapd.d/* /container/run; exec /container/tool/run --copy-service'
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ ! -e /container/run/state/slapd-first-start-done ]; then
+          rm -rf /var/lib/ldap/* /etc/ldap/slapd.d/* /container/run
+        fi
+        exec /container/tool/run --copy-service
     ports:
       - "389:389"
       - "636:636"
